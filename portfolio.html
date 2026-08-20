@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Vibha Kale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #0E1B2E;
+    --ink-2:      #14263F;
+    --paper:      #EDEFF2;
+    --line:       #4C8FA6;
+    --line-dim:   #2E4A5C;
+    --accent:     #E8A33D;
+    --accent-dim: #8A6428;
+    --muted:      #7E93A7;
+    --danger:     #C9694B;
+    --radius:     2px;
+    --gap:        clamp(1.2rem, 3vw, 2.4rem);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* ---------- blueprint grid backdrop ---------- */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dim) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:0.12;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  a{ color:inherit; }
+
+  section{
+    position:relative;
+    z-index:1;
+    max-width:1080px;
+    margin:0 auto;
+    padding:5rem 1.6rem;
+  }
+
+  /* ---------- corner registration marks ---------- */
+  .reg-corner{
+    position:fixed;
+    width:22px; height:22px;
+    z-index:5;
+    pointer-events:none;
+    opacity:0.55;
+  }
+  .reg-corner svg{ width:100%; height:100%; }
+  .reg-tl{ top:16px; left:16px; }
+  .reg-tr{ top:16px; right:16px; transform:rotate(90deg); }
+  .reg-bl{ bottom:16px; left:16px; transform:rotate(-90deg); }
+  .reg-br{ bottom:16px; right:16px; transform:rotate(180deg); }
+
+  /* ---------- eyebrow / label ---------- */
+  .label-row{
+    display:flex; align-items:center; gap:0.6rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--line);
+    margin-bottom:1.1rem;
+  }
+  .label-row::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--line);
+    display:inline-block;
+  }
+
+  /* ================= NAV ================= */
+  nav{
+    position:fixed; top:0; left:0; right:0;
+    z-index:10;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.1rem 2rem;
+    background:rgba(14,27,46,0.82);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+  }
+  nav .mark{ color:var(--accent); font-weight:600; }
+  nav ul{ list-style:none; display:flex; gap:1.8rem; }
+  nav a{ text-decoration:none; color:var(--muted); transition:color 0.25s; }
+  nav a:hover, nav a:focus-visible{ color:var(--paper); }
+  nav a:focus-visible{ outline:1px dashed var(--accent); outline-offset:4px; }
+  @media (max-width:640px){ nav ul{ gap:1rem; } nav ul li:nth-child(3){ display:none; } }
+
+  /* ================= HERO / TITLE BLOCK ================= */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:6rem;
+  }
+  .hero-frame{
+    border:1px solid var(--line-dim);
+    padding:clamp(1.6rem,4vw,3rem);
+    position:relative;
+  }
+  .hero-frame::before, .hero-frame::after{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border:1px solid var(--accent);
+  }
+  .hero-frame::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .hero-frame::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+  .hero h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 8vw, 5.4rem);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  .hero .role{
+    margin-top:1.2rem;
+    font-size:clamp(1rem, 2vw, 1.25rem);
+    color:var(--muted);
+    max-width:48ch;
+  }
+  .hero .role strong{ color:var(--paper); font-weight:500; }
+
+  .spec-row{
+    margin-top:2.6rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px,1fr));
+    border-top:1px solid var(--line-dim);
+  }
+  .spec-cell{
+    padding:1rem 1.2rem 0.2rem 0;
+    border-left:1px solid var(--line-dim);
+    padding-left:1.2rem;
+  }
+  .spec-cell:first-child{ border-left:none; padding-left:0; }
+  .spec-cell .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .spec-cell .v{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.15rem;
+    margin-top:0.35rem;
+    color:var(--accent);
+  }
+
+  .scroll-cue{
+    margin-top:3rem;
+    display:flex; align-items:center; gap:0.7rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--muted);
+    letter-spacing:0.1em;
+  }
+  .scroll-cue .stem{
+    width:1px; height:34px;
+    background:linear-gradient(var(--line), transparent);
+    animation:stem-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes stem-pulse{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ================= SECTION HEADS ================= */
+  h2.section-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom:2.4rem;
+    max-width:20ch;
+  }
+
+  /* ================= ABOUT ================= */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:var(--gap);
+    align-items:start;
+  }
+  .dim-line{
+    position:relative;
+    padding-left:1.4rem;
+    border-left:1px solid var(--line-dim);
+  }
+  .dim-line::before{
+    content:"";
+    position:absolute; left:-4px; top:0.4rem;
+    width:8px; height:8px;
+    border:1px solid var(--accent);
+    background:var(--ink);
+    transform:rotate(45deg);
+  }
+  .about-grid p{ color:var(--muted); margin-bottom:1rem; }
+  .about-grid p strong{ color:var(--paper); font-weight:500; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ================= SKILLS (gauges) ================= */
+  .gauge-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:1.6rem;
+  }
+  .gauge{
+    text-align:center;
+    padding:1.4rem 0.8rem;
+    border:1px solid var(--line-dim);
+  }
+  .gauge svg{ width:100%; max-width:120px; }
+  .gauge .ring-bg{ fill:none; stroke:var(--line-dim); stroke-width:6; }
+  .gauge .ring-fg{
+    fill:none; stroke:var(--accent); stroke-width:6; stroke-linecap:round;
+    stroke-dasharray:251; stroke-dashoffset:251;
+    transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);
+  }
+  .gauge.in-view .ring-fg{ stroke-dashoffset:var(--offset); }
+  .gauge .pct{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1rem;
+    fill:var(--paper);
+  }
+  .gauge .name{
+    margin-top:0.6rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  /* ================= PROJECTS ================= */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:1.4rem;
+  }
+  .proj-card{
+    border:1px solid var(--line-dim);
+    padding:1.6rem;
+    position:relative;
+    transition:border-color 0.3s, transform 0.3s;
+    overflow:hidden;
+  }
+  .proj-card:hover{ border-color:var(--line); transform:translateY(-3px); }
+  .proj-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--accent);
+    letter-spacing:0.1em;
+  }
+  .proj-card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.25rem;
+    margin:0.6rem 0 0.6rem;
+  }
+  .proj-card p{ color:var(--muted); font-size:0.92rem; margin-bottom:1rem; }
+  .proj-card .stack{
+    display:flex; flex-wrap:wrap; gap:0.5rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--muted);
+  }
+  .proj-card .stack span{ border:1px solid var(--line-dim); padding:0.2rem 0.5rem; }
+  .proj-card::after{
+    content:"→";
+    position:absolute; bottom:1.4rem; right:1.6rem;
+    color:var(--muted);
+    transition:transform 0.3s, color 0.3s;
+  }
+  .proj-card:hover::after{ transform:translateX(4px); color:var(--accent); }
+
+  /* ================= EDUCATION ROADMAP ================= */
+  .road{ position:relative; padding-left:2.4rem; }
+  .road::before{
+    content:"";
+    position:absolute; left:7px; top:6px; bottom:6px;
+    width:1px;
+    background:var(--line-dim);
+  }
+  .road-step{ position:relative; padding-bottom:2.4rem; }
+  .road-step:last-child{ padding-bottom:0; }
+  .road-step::before{
+    content:"";
+    position:absolute; left:-2.4rem; top:4px;
+    width:14px; height:14px;
+    border:1px solid var(--accent);
+    background:var(--ink);
+    transform:rotate(45deg);
+  }
+  .road-step.done::before{ background:var(--accent); }
+  .road-step .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .road-step h3{ font-family:'Space Grotesk', sans-serif; font-size:1.2rem; margin:0.3rem 0; }
+  .road-step p{ color:var(--muted); font-size:0.92rem; }
+
+  /* ================= CONTACT / FOOTER ================= */
+  footer{
+    position:relative; z-index:1;
+    border-top:1px solid var(--line-dim);
+    padding:4rem 1.6rem 3rem;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  footer h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.8rem,5vw,3rem);
+    max-width:16ch;
+    margin-bottom:2rem;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:1rem 2.4rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+  }
+  .contact-row a{
+    text-decoration:none;
+    color:var(--paper);
+    border-bottom:1px solid var(--line-dim);
+    padding-bottom:2px;
+    transition:border-color 0.25s, color 0.25s;
+  }
+  .contact-row a:hover, .contact-row a:focus-visible{ color:var(--accent); border-color:var(--accent); }
+  .foot-note{
+    margin-top:3rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--line-dim);
+    letter-spacing:0.08em;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .reveal{ opacity:1; transform:none; }
+    .gauge .ring-fg{ stroke-dashoffset:var(--offset) !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="reg-corner reg-tl"><svg viewBox="0 0 22 22"><path d="M1 1 L1 10 M1 1 L10 1" stroke="#E8A33D" stroke-width="1" fill="none"/></svg></div>
+<div class="reg-corner reg-tr"><svg viewBox="0 0 22 22"><path d="M1 1 L1 10 M1 1 L10 1" stroke="#E8A33D" stroke-width="1" fill="none"/></svg></div>
+<div class="reg-corner reg-bl"><svg viewBox="0 0 22 22"><path d="M1 1 L1 10 M1 1 L10 1" stroke="#E8A33D" stroke-width="1" fill="none"/></svg></div>
+<div class="reg-corner reg-br"><svg viewBox="0 0 22 22"><path d="M1 1 L1 10 M1 1 L10 1" stroke="#E8A33D" stroke-width="1" fill="none"/></svg></div>
+
+<nav>
+  <div class="mark">VK <span style="color:#7E93A7;">// PORTFOLIO</span></div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-frame">
+    <div class="label-row">Sheet 01 / 05 — Profile</div>
+    <h1>Vibha<br>Kale.</h1>
+    <p class="role">Computer Engineering diploma student <strong>(MSBTE K-Scheme)</strong> building toward a degree in engineering. I like turning ideas into working systems — and making them look like they mean it.</p>
+
+    <div class="spec-row">
+      <div class="spec-cell">
+        <div class="k">Academic Score</div>
+        <div class="v mono">89.47%</div>
+      </div>
+      <div class="spec-cell">
+        <div class="k">Target Institutes</div>
+        <div class="v mono">COEP / PICT</div>
+      </div>
+      <div class="spec-cell">
+        <div class="k">Core Stack</div>
+        <div class="v mono">AI · C · Python · C++ · Web</div>
+      </div>
+      <div class="spec-cell">
+        <div class="k">Status</div>
+        <div class="v mono" style="color:#7ED0C4;">Open to work</div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><div class="stem"></div>SCROLL — 01/05</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="label-row">Sheet 02 / 05 — About</div>
+  <h2 class="section-title reveal">The build behind the score.</h2>
+  <div class="about-grid">
+    <div class="dim-line reveal">
+      <p><strong>Currently:</strong> completing a Computer Engineering diploma under the MSBTE K-Scheme, with a habit of learning things properly rather than just passing the exam.</p>
+    </div>
+    <div class="reveal">
+      <p>My work centers on <strong>C, Python, web development, algorithms, and databases</strong> — the fundamentals that everything else gets built on. I like exam-oriented, structured learning because it forces clarity, but I spend just as much time on projects that don't come with a syllabus.</p>
+      <p>Outside the core coursework, I care about how things look and feel — <strong>visual design, creative content, and automotive design</strong> keep showing up in my side projects, which is part of why this page looks the way it does.</p>
+      <p>Next stop: a degree seat at a college like <strong>COEP or PICT</strong>, and more systems worth showing off.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="label-row">Sheet 03 / 05 — Skill Readout</div>
+  <h2 class="section-title reveal">Instrumentation.</h2>
+  <div class="gauge-grid">
+    <div class="gauge reveal" data-pct="100" style="--offset:0"><svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="40"/><circle class="ring-fg" cx="45" cy="45" r="40" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="pct mono">100%</text></svg><div class="name">C</div></div>
+    <div class="gauge reveal" data-pct="85" style="--offset:38"><svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="40"/><circle class="ring-fg" cx="45" cy="45" r="40" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="pct mono">85%</text></svg><div class="name">Python</div></div>
+    <div class="gauge reveal" data-pct="80" style="--offset:50"><svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="40"/><circle class="ring-fg" cx="45" cy="45" r="40" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="pct mono">80%</text></svg><div class="name">Web Dev</div></div>
+    <div class="gauge reveal" data-pct="82" style="--offset:45"><svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="40"/><circle class="ring-fg" cx="45" cy="45" r="40" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="pct mono">82%</text></svg><div class="name">Algorithms</div></div>
+    <div class="gauge reveal" data-pct="99" style="--offset:3"><svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="40"/><circle class="ring-fg" cx="45" cy="45" r="40" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="pct mono">99%</text></svg><div class="name">Databases</div></div>
+    <div class="gauge reveal" data-pct="95" style="--offset:13"><svg viewBox="0 0 90 90"><circle class="ring-bg" cx="45" cy="45" r="40"/><circle class="ring-fg" cx="45" cy="45" r="40" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" class="pct mono">95%</text></svg><div class="name">Data Structures</div></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="label-row">Sheet 04 / 05 — Selected Work</div>
+  <h2 class="section-title reveal">Three things I built.</h2>
+  <div class="proj-grid">
+    <a class="proj-card reveal" href="https://premium-personal-por-gtkn.bolt.host/" target="_blank" rel="noopener" style="display:block; text-decoration:none; color:inherit;">
+      <div class="tag">PROJECT 01</div>
+      <h3>Personal Portfolio</h3>
+      <p>A premium personal portfolio site — an earlier design pass built to showcase projects and skills.</p>
+      <div class="stack"><span>Web Development</span><span>UI Design</span></div>
+    </a>
+    <a class="proj-card reveal" href="https://festive-treasures.preview.emergentagent.com/?utm_source=share" target="_blank" rel="noopener" style="display:block; text-decoration:none; color:inherit;">
+      <div class="tag">PROJECT 02</div>
+      <h3>Festive Treasures — Gift Shop</h3>
+      <p>An e-commerce-style gift shop website built around seasonal, festive products.</p>
+      <div class="stack"><span>Web Development</span><span>E-commerce UI</span></div>
+    </a>
+    <a class="proj-card reveal" href="https://wildframe-creator-hub.lovable.app/" target="_blank" rel="noopener" style="display:block; text-decoration:none; color:inherit;">
+      <div class="tag">PROJECT 03</div>
+      <h3>Wildframe — Your Creator Helper</h3>
+      <p>An AI-assisted helper tool built to support creators in their workflow.</p>
+      <div class="stack"><span>AI</span><span>Web Development</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="education">
+  <div class="label-row">Sheet 05 / 05 — Roadmap</div>
+  <h2 class="section-title reveal">Where this is going.</h2>
+  <div class="road">
+    <div class="road-step done reveal">
+      <div class="k mono">2026 — Present</div>
+      <h3>Diploma in Computer Engineering</h3>
+      <p>MSBTE K-Scheme · 89.47% in summer exams</p>
+    </div>
+    <div class="road-step reveal">
+      <div class="k mono">Target 1</div>
+      <h3>Bachelor's Degree</h3>
+      <p>Aiming for COEP or PICT — direct second-year entry via diploma</p>
+    </div>
+    <div class="road-step reveal">
+      <div class="k mono">Target 2</div>
+      <h3>Master's Degree</h3>
+      <p>Building on the bachelor's with further specialization</p>
+    </div>
+    <div class="road-step reveal">
+      <div class="k mono">Ongoing</div>
+      <h3>Independent Projects</h3>
+      <p>Portfolios, tools, and visual/automotive design work on the side</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="label-row">End of Sheet — Contact</div>
+  <h2 class="reveal">Let's build<br>something.</h2>
+  <div class="contact-row reveal">
+    <a href="mailto:vibhakale09@gmail.com">vibhakale09@gmail.com</a>
+    <a href="https://github.com/vibhakale09-web" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/vibha-kale-bb7311396" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="foot-note">DRAWN BY VIBHA KALE — REV 01 — © <span id="year"></span></div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const revealEls = document.querySelectorAll('.reveal, .gauge');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.2 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
